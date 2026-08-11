@@ -3,10 +3,14 @@ import StarterKit from "@tiptap/starter-kit";
 import Image from "@tiptap/extension-image";
 import Link from "@tiptap/extension-link";
 import Placeholder from "@tiptap/extension-placeholder";
+import { TableKit } from "@tiptap/extension-table";
+import { parseVideo } from "@/lib/video";
 import {
   Bold, Italic, Strikethrough, List, ListOrdered, Quote,
-  Heading2, Heading3, Image as ImageIcon, Link as LinkIcon, Minus, Undo, Redo
+  Heading2, Heading3, Image as ImageIcon, Link as LinkIcon, Minus, Undo, Redo,
+  Table as TableIcon, Rows3, Columns3, Trash2, Youtube
 } from "lucide-react";
+
 
 interface RichTextEditorProps {
   content: string;
@@ -21,6 +25,9 @@ export function RichTextEditor({ content, onChange, placeholder = "Start writing
       Image.configure({ inline: false }),
       Link.configure({ openOnClick: false }),
       Placeholder.configure({ placeholder }),
+      // Tables were absent entirely, so a pasted one was flattened to
+      // paragraphs on the way in and there was no way to make a new one.
+      TableKit.configure({ table: { resizable: true } }),
     ],
     content,
     onUpdate: ({ editor }) => onChange(editor.getHTML()),
@@ -33,8 +40,29 @@ export function RichTextEditor({ content, onChange, placeholder = "Start writing
 
   const addImage = () => {
     const url = window.prompt("Image URL:");
-    if (url) editor.chain().focus().setImage({ src: url }).run();
+    if (!url) return;
+    // Ask for alt text at the point of insertion. There was no way to set it
+    // before, so every image an author placed shipped without one.
+    const alt = window.prompt("Describe the image for screen readers (leave blank if decorative):") ?? "";
+    editor.chain().focus().setImage({ src: url, alt }).run();
   };
+
+  const addVideo = () => {
+    const url = window.prompt("YouTube or Vimeo URL:");
+    if (!url) return;
+    const v = parseVideo(url);
+    if (!v) {
+      window.alert("That doesn't look like a YouTube or Vimeo link. Only those two are supported.");
+      return;
+    }
+    // Inserted as raw HTML because the render path sanitises iframes against
+    // the same allowlist — see src/lib/sanitize.ts.
+    editor.chain().focus().insertContent(
+      `<figure class="video"><iframe src="${v.src}" title="${v.title}" allowfullscreen></iframe></figure><p></p>`,
+    ).run();
+  };
+
+  const inTable = editor.isActive("table");
 
   const addLink = () => {
     const url = window.prompt("Link URL:");
@@ -62,6 +90,23 @@ export function RichTextEditor({ content, onChange, placeholder = "Start writing
         <div className="w-px h-6 bg-border mx-1 self-center" />
         <button type="button" onClick={addLink} className={btn(editor.isActive("link"))} title="Add link"><LinkIcon size={15} /></button>
         <button type="button" onClick={addImage} className={btn(false)} title="Add image"><ImageIcon size={15} /></button>
+        <button type="button" onClick={addVideo} className={btn(false)} title="Embed YouTube or Vimeo"><Youtube size={15} /></button>
+        <div className="w-px h-6 bg-border mx-1 self-center" />
+        <button
+          type="button"
+          onClick={() => editor.chain().focus().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run()}
+          className={btn(inTable)}
+          title="Insert table"
+        ><TableIcon size={15} /></button>
+        {inTable && (
+          <>
+            <button type="button" onClick={() => editor.chain().focus().addRowAfter().run()} className={btn(false)} title="Add row"><Rows3 size={15} /></button>
+            <button type="button" onClick={() => editor.chain().focus().addColumnAfter().run()} className={btn(false)} title="Add column"><Columns3 size={15} /></button>
+            <button type="button" onClick={() => editor.chain().focus().deleteRow().run()} className={btn(false)} title="Delete row"><Rows3 size={15} className="opacity-50" /></button>
+            <button type="button" onClick={() => editor.chain().focus().deleteColumn().run()} className={btn(false)} title="Delete column"><Columns3 size={15} className="opacity-50" /></button>
+            <button type="button" onClick={() => editor.chain().focus().deleteTable().run()} className={btn(false)} title="Delete table"><Trash2 size={15} /></button>
+          </>
+        )}
       </div>
 
       {/* Editor content */}
