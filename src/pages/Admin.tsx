@@ -197,10 +197,10 @@ function PropertiesPanel() {
 
     if (isNew) {
       const { error } = await supabase.from("properties").insert(editing as Property);
-      if (error) { toast.error(error.message); return; }
+      if (error) { toast.error(describeDbError(error)); return; }
     } else {
       const { error } = await supabase.from("properties").update(editing).eq("id", editing.id!);
-      if (error) { toast.error(error.message); return; }
+      if (error) { toast.error(describeDbError(error)); return; }
     }
     toast.success("Property saved!");
     setEditing(null);
@@ -423,10 +423,10 @@ function BlogsPanel() {
 
     if (isNew) {
       const { error } = await supabase.from("blog_posts").insert(editing as BlogPost);
-      if (error) { toast.error(error.message); return; }
+      if (error) { toast.error(describeDbError(error)); return; }
     } else {
       const { error } = await supabase.from("blog_posts").update(editing).eq("id", editing.id!);
-      if (error) { toast.error(error.message); return; }
+      if (error) { toast.error(describeDbError(error)); return; }
     }
     toast.success("Blog post saved!");
     setEditing(null);
