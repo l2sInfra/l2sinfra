@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { supabase } from "@/lib/supabase";
 import type { Property, PropertyType } from "@/lib/database.types";
 import { MapPin, BedDouble, Maximize, ArrowRight, Search } from "lucide-react";
@@ -9,6 +9,8 @@ import { applySEO } from "@/lib/seo";
 import { useQueryState } from "@/lib/use-query-state";
 import { SectionError } from "@/components/SectionState";
 import { ROUTE_META } from "@/lib/route-meta";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbSchema } from "@/lib/structured-data";
 
 const typeLabel: Record<PropertyType, string> = {
   residential: "Residential",
@@ -21,7 +23,27 @@ const cities = ["All Cities", "Gurgaon", "Delhi"];
 export default function PropertiesListing() {
   const [typeFilter, setTypeFilter] = useState<string>("all");
   const [cityFilter, setCityFilter] = useState("All Cities");
-  const [search, setSearch] = useState("");
+
+  /**
+   * The search term lives in `?q=`, not in component state.
+   *
+   * index.html claims a SearchAction pointing at /properties?q={term}, which
+   * tells Google this URL is a search entry point. Nothing read the parameter,
+   * so the claim was false and every result Google tried to send there landed
+   * on an unfiltered list. Reading it here makes the claim true, and has the
+   * side benefit that a filtered view is now a shareable link.
+   *
+   * `replace` rather than push: typing six characters should not put six
+   * entries in the back button.
+   */
+  const [searchParams, setSearchParams] = useSearchParams();
+  const search = searchParams.get("q") ?? "";
+  const setSearch = (value: string) => {
+    const next = new URLSearchParams(searchParams);
+    if (value) next.set("q", value);
+    else next.delete("q");
+    setSearchParams(next, { replace: true });
+  };
 
   useEffect(() => {
     applySEO(ROUTE_META["/properties"]);
@@ -58,6 +80,13 @@ export default function PropertiesListing() {
               Residential, commercial and land across Gurgaon's corridors and Delhi. Pre-launch allocations and resale stock are not listed here — ask us.
             </p>
           </div>
+
+          <JsonLd
+            data={breadcrumbSchema([
+              { name: "Home", path: "/" },
+              { name: "Properties" },
+            ])}
+          />
 
           {/* Filters */}
           <div className="flex flex-col md:flex-row gap-4 mb-10">

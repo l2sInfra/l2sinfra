@@ -6,6 +6,7 @@ import { WhatsAppButton } from "@/components/landing/WhatsAppButton";
 import { SellerForm } from "@/components/landing/SellerForm";
 import { applySEO } from "@/lib/seo";
 import { ROUTE_META } from "@/lib/route-meta";
+import { JsonLd } from "@/components/JsonLd";
 import {
   Accordion,
   AccordionContent,
@@ -72,14 +73,7 @@ export default function Sell() {
 
   return (
     <>
-      {/* JSON.stringify does not escape </script>; these FAQs are a module
-          constant, but escape anyway so a future CMS-backed version is safe. */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(faqSchema).replace(/</g, "\\u003c"),
-        }}
-      />
+      <JsonLd data={faqSchema} />
       <Navbar />
 
       <main id="main" className="min-h-screen bg-background pt-24">
