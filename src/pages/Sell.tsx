@@ -3,7 +3,7 @@ import { m } from "framer-motion";
 import { Navbar } from "@/components/landing/Navbar";
 import { Footer } from "@/components/landing/Footer";
 import { WhatsAppButton } from "@/components/landing/WhatsAppButton";
-import { SellerForm } from "@/components/landing/SellerForm";
+import { EnquiryForm } from "@/components/landing/EnquiryForm";
 import { applySEO } from "@/lib/seo";
 import { ROUTE_META } from "@/lib/route-meta";
 import { JsonLd } from "@/components/JsonLd";
@@ -165,7 +165,7 @@ export default function Sell() {
               </p>
             </div>
             <div className="bg-card border border-border rounded-2xl p-6 md:p-8">
-              <SellerForm />
+              <EnquiryForm mode="sell" />
             </div>
           </div>
         </section>
