@@ -44,7 +44,7 @@ export const DEALER_LICENCE_NO = "2682/COLLECTOR/G/PD/2016";
  * citations, so a near-match is a failed match.
  */
 export const OFFICE_ADDRESS =
-  "Banni City Center, Sector-63A, Sector 63, Gurugram, Haryana 122101, India";
+  "R5-UGF-13, M3M Cornerwalk, Sector 74, Gurgaon, Haryana 122004, India";
 
 export const BUSINESS_HOURS = "Mon – Sat: 10:00 AM – 7:00 PM";
 

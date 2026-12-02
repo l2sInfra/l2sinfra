@@ -302,14 +302,14 @@ export function ContactSection() {
 
             <div className="rounded-xl overflow-hidden border border-border h-64">
               <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3507.2!2d77.07!3d28.42!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sBani+City+Centre+Sector+63+Gurgaon!5e0!3m2!1sen!2sin!4v1"
+                src={"https://www.google.com/maps?q=M3M+Cornerwalk+Sector+74+Gurgaon&output=embed"}
                 width="100%"
                 height="100%"
                 style={{ border: 0 }}
                 allowFullScreen
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                title="L2S Infra office location — Banni City Center, Sector 63A, Gurugram"
+                title="L2S Infra office location — R5-UGF-13, M3M Cornerwalk, Sector 74, Gurgaon"
               />
             </div>
           </m.div>
