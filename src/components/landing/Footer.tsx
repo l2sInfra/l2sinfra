@@ -1,6 +1,7 @@
 import { MapPin, Phone, Mail } from "lucide-react";
 import { Link } from "react-router-dom";
 import { DEALER_LICENCE_NO, HARERA_REG_NO, useSiteContact } from "@/lib/site-contact";
+import { SOCIAL_PROFILES } from "@/lib/social";
 
 const quickLinks = [
   { label: "Services", href: "/#services" },
@@ -36,6 +37,22 @@ export function Footer() {
               A luxury real estate agency for Gurgaon and Delhi — buying, selling
               and partnered with the premium builders. In one market since 2010.
             </p>
+            {/* Real links, not only a sameAs declaration: a crawler weighs an
+                actual link, and a visitor can only follow one. */}
+            <ul className="flex flex-wrap gap-x-4 gap-y-2 mt-6">
+              {SOCIAL_PROFILES.map((s) => (
+                <li key={s.name}>
+                  <a
+                    href={s.url}
+                    target="_blank"
+                    rel="noopener noreferrer me"
+                    className="text-secondary-foreground/70 hover:text-gold text-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded"
+                  >
+                    {s.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
           <div>
             <h4 className="font-heading text-lg font-semibold mb-6">Quick Links</h4>
