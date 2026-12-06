@@ -8,6 +8,7 @@ import {
 import { supabase } from "@/lib/supabase";
 import { useAuth } from "@/lib/auth";
 import { RichTextEditor } from "@/components/RichTextEditor";
+import { ImageUpload } from "@/components/ImageUpload";
 import type { Property, BlogPost, Lead, Testimonial } from "@/lib/database.types";
 import { toast } from "sonner";
 import { applySEO } from "@/lib/seo";
@@ -340,6 +341,11 @@ function PropertyForm({ property, onChange, onSave, onCancel, isNew }: {
         <div>
           <label className="block text-sm font-medium text-foreground mb-2">Image URL *</label>
           <input className={inp} value={property.image_url ?? ""} onChange={(e) => f("image_url", e.target.value)} placeholder="https://images.unsplash.com/..." />
+          <ImageUpload
+            value={property.image_url ?? ""}
+            onUploaded={(url) => f("image_url", url)}
+            folder="properties"
+          />
           {property.image_url && (
             <img src={property.image_url} alt="preview" className="mt-2 h-32 rounded-lg object-cover" onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }} />
           )}
@@ -531,6 +537,11 @@ function BlogForm({ post, onChange, onSave, onCancel, isNew }: {
         <div>
           <label className="block text-sm font-medium text-foreground mb-2">Cover Image URL *</label>
           <input className={inp} value={post.image_url ?? ""} onChange={(e) => f("image_url", e.target.value)} placeholder="https://images.unsplash.com/..." />
+          <ImageUpload
+            value={post.image_url ?? ""}
+            onUploaded={(url) => f("image_url", url)}
+            folder="insights"
+          />
           {post.image_url && (
             <img src={post.image_url} alt="preview" className="mt-2 h-32 rounded-lg object-cover" onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }} />
           )}
