@@ -44,9 +44,30 @@ export const DEALER_LICENCE_NO = "2682/COLLECTOR/G/PD/2016";
  * citations, so a near-match is a failed match.
  */
 export const OFFICE_ADDRESS =
-  "Banni City Center, Sector-63A, Sector 63, Gurugram, Haryana 122101, India";
+  "R5-UGF-13, M3M Cornerwalk, Sector 74, Gurgaon, Haryana 122004, India";
 
 export const BUSINESS_HOURS = "Mon – Sat: 10:00 AM – 7:00 PM";
+
+/**
+ * A Google Maps "Embed a map" URL for the office.
+ *
+ * This is the founder-supplied embed from Google Maps → Share → Embed a map,
+ * so it pins the surveyed location of M3M Corner Walk (place id
+ * 0x390d3d9c8f0c9fd9, 28.4015/77.0052) rather than leaving Google to geocode
+ * the address string and land the pin approximately.
+ *
+ * Committed as the default rather than left blank so the map is right on
+ * deploy with no admin step. The `office_map_embed` setting still overrides
+ * it, and an unset or rejected setting falls back here — see `officeMapUrl`
+ * in ./map-embed, which is also what validates it.
+ *
+ * The pb string ends `!2sae` — generated in a UAE locale, which biases only
+ * the map's own labelling, not the location. Left exactly as supplied: the pb
+ * payload is a packed structure and hand-editing a working one to gain
+ * India-localised labels is not worth the risk of breaking it.
+ */
+export const OFFICE_MAP_EMBED =
+  "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3509.587220904037!2d77.00516787549226!3d28.401532875791805!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d3d9c8f0c9fd9%3A0xb25c025ed7422001!2sM3M%20Corner%20Walk!5e0!3m2!1sen!2sae!4v1796564088613!5m2!1sen!2sae";
 
 /** Build a wa.me link, optionally with a prefilled message. */
 export function whatsappLink(message?: string, number: string = WHATSAPP_NUMBER): string {
@@ -70,6 +91,8 @@ export interface SiteContact {
   email: string;
   address: string;
   hours: string;
+  /** Validated at the point of use, not here. May be anything, or empty. */
+  mapEmbed: string;
 }
 
 const DEFAULTS: SiteContact = {
@@ -79,6 +102,7 @@ const DEFAULTS: SiteContact = {
   email: CONTACT_EMAIL,
   address: OFFICE_ADDRESS,
   hours: BUSINESS_HOURS,
+  mapEmbed: OFFICE_MAP_EMBED,
 };
 
 /** One in-flight request shared by every consumer, cached for the session. */
@@ -104,6 +128,7 @@ function loadSiteContact(): Promise<SiteContact> {
         email: map.contact_email?.trim() || DEFAULTS.email,
         address: map.office_address?.trim() || DEFAULTS.address,
         hours: map.business_hours?.trim() || DEFAULTS.hours,
+        mapEmbed: map.office_map_embed?.trim() || DEFAULTS.mapEmbed,
       };
     })
     .catch(() => DEFAULTS);

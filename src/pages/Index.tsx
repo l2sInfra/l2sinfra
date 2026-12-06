@@ -14,7 +14,7 @@ import { InsightsSection } from "@/components/landing/InsightsSection";
 import { FAQSection } from "@/components/landing/FAQSection";
 import { ContactSection } from "@/components/landing/ContactSection";
 import { Footer } from "@/components/landing/Footer";
-import { WhatsAppButton } from "@/components/landing/WhatsAppButton";
+import { ContactDock } from "@/components/landing/ContactDock";
 import { useEffect } from "react";
 import { applySEO } from "@/lib/seo";
 import { ROUTE_META } from "@/lib/route-meta";
@@ -44,7 +44,7 @@ const Index = () => {
         <ContactSection />
       </main>
       <Footer />
-      <WhatsAppButton />
+      <ContactDock />
     </>
   );
 };

@@ -197,10 +197,10 @@ function PropertiesPanel() {
 
     if (isNew) {
       const { error } = await supabase.from("properties").insert(editing as Property);
-      if (error) { toast.error(error.message); return; }
+      if (error) { toast.error(describeDbError(error)); return; }
     } else {
       const { error } = await supabase.from("properties").update(editing).eq("id", editing.id!);
-      if (error) { toast.error(error.message); return; }
+      if (error) { toast.error(describeDbError(error)); return; }
     }
     toast.success("Property saved!");
     setEditing(null);
@@ -423,10 +423,10 @@ function BlogsPanel() {
 
     if (isNew) {
       const { error } = await supabase.from("blog_posts").insert(editing as BlogPost);
-      if (error) { toast.error(error.message); return; }
+      if (error) { toast.error(describeDbError(error)); return; }
     } else {
       const { error } = await supabase.from("blog_posts").update(editing).eq("id", editing.id!);
-      if (error) { toast.error(error.message); return; }
+      if (error) { toast.error(describeDbError(error)); return; }
     }
     toast.success("Blog post saved!");
     setEditing(null);
@@ -816,8 +816,12 @@ function SettingsPanel() {
           { key: "whatsapp_number", label: "WhatsApp Number (with country code, no +)", placeholder: "919818242500" },
           { key: "contact_phone", label: "Display Phone Number", placeholder: "+91-9818242500" },
           { key: "contact_email", label: "Contact Email", placeholder: "connect@l2sinfra.com" },
-          { key: "office_address", label: "Office Address (must match the Google Business Profile exactly)", placeholder: "Banni City Center, Sector-63A, Sector 63, Gurugram, Haryana 122101, India" },
+          { key: "office_address", label: "Office Address (must match the Google Business Profile exactly)", placeholder: "R5-UGF-13, M3M Cornerwalk, Sector 74, Gurgaon, Haryana 122004, India" },
           { key: "business_hours", label: "Business Hours", placeholder: "Mon – Sat: 10:00 AM – 7:00 PM" },
+          // Google Maps -> Share -> "Embed a map" -> Copy HTML. Paste the
+          // whole tag or just the src; anything that is not a Google Maps
+          // embed URL is ignored and the map falls back to the address.
+          { key: "office_map_embed", label: "Office Map (Google Maps → Share → Embed a map → Copy HTML). Blank maps the address above.", placeholder: "https://www.google.com/maps/embed?pb=..." },
           { key: "ticker_text", label: "Trust Ticker Text", placeholder: "Gurgaon & Delhi · Advising since 2010..." },
         ].map(({ key, label, placeholder }) => (
           <div key={key}>

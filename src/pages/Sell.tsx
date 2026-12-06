@@ -2,10 +2,11 @@ import { useEffect } from "react";
 import { m } from "framer-motion";
 import { Navbar } from "@/components/landing/Navbar";
 import { Footer } from "@/components/landing/Footer";
-import { WhatsAppButton } from "@/components/landing/WhatsAppButton";
-import { SellerForm } from "@/components/landing/SellerForm";
+import { ContactDock } from "@/components/landing/ContactDock";
+import { EnquiryForm } from "@/components/landing/EnquiryForm";
 import { applySEO } from "@/lib/seo";
 import { ROUTE_META } from "@/lib/route-meta";
+import { JsonLd } from "@/components/JsonLd";
 import {
   Accordion,
   AccordionContent,
@@ -72,14 +73,7 @@ export default function Sell() {
 
   return (
     <>
-      {/* JSON.stringify does not escape </script>; these FAQs are a module
-          constant, but escape anyway so a future CMS-backed version is safe. */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(faqSchema).replace(/</g, "\\u003c"),
-        }}
-      />
+      <JsonLd data={faqSchema} />
       <Navbar />
 
       <main id="main" className="min-h-screen bg-background pt-24">
@@ -171,7 +165,7 @@ export default function Sell() {
               </p>
             </div>
             <div className="bg-card border border-border rounded-2xl p-6 md:p-8">
-              <SellerForm />
+              <EnquiryForm mode="sell" />
             </div>
           </div>
         </section>
@@ -203,7 +197,7 @@ export default function Sell() {
       </main>
 
       <Footer />
-      <WhatsAppButton />
+      <ContactDock />
     </>
   );
 }

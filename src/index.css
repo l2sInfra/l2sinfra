@@ -69,6 +69,42 @@
 }
 
 
+@layer components {
+  /* Article body — tables and embeds authored in the admin editor.
+     A price table with four columns is wider than a 375px screen, so it gets
+     its own horizontal scroll; the page itself must never scroll sideways. */
+  /* display:block + width:max-content is what makes a wide table scroll
+     inside itself. The editor wraps tables in its own scroll container, but
+     the stored HTML is a bare <table>, so the public page has nothing to
+     scroll and a four-column price table would drag the whole layout
+     sideways on a phone. */
+  .prose table {
+    @apply block w-max max-w-full overflow-x-auto text-sm border-collapse my-8;
+  }
+  .prose thead {
+    @apply bg-muted;
+  }
+  .prose th {
+    @apply text-left font-semibold text-foreground px-4 py-3 border-b-2 border-gold-ink/40;
+  }
+  .prose td {
+    @apply px-4 py-3 border-b border-border align-top text-muted-foreground;
+  }
+  .prose tbody tr:last-child td {
+    @apply border-b-0;
+  }
+  .prose .tableWrapper,
+  .prose figure.table-scroll {
+    @apply overflow-x-auto my-8;
+  }
+  .prose figure.video {
+    @apply my-8;
+  }
+  .prose figure.video iframe {
+    @apply w-full aspect-video rounded-xl border border-border;
+  }
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;

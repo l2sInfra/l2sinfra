@@ -5,10 +5,13 @@ import type { BlogPost } from "@/lib/database.types";
 import { Calendar, User, ArrowRight } from "lucide-react";
 import { Navbar } from "@/components/landing/Navbar";
 import { Footer } from "@/components/landing/Footer";
+import { ContactDock } from "@/components/landing/ContactDock";
 import { applySEO } from "@/lib/seo";
 import { ROUTE_META } from "@/lib/route-meta";
 import { useQueryState } from "@/lib/use-query-state";
 import { SectionError, SectionEmpty } from "@/components/SectionState";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbSchema } from "@/lib/structured-data";
 
 export default function BlogListing() {
   useEffect(() => {
@@ -28,6 +31,12 @@ export default function BlogListing() {
       <Navbar />
       <main id="main" className="min-h-screen bg-background pt-24">
         <div className="max-w-7xl mx-auto section-padding">
+          <JsonLd
+            data={breadcrumbSchema([
+              { name: "Home", path: "/" },
+              { name: "Insights" },
+            ])}
+          />
           <div className="text-center mb-16">
             <p className="text-gold-ink text-sm font-semibold tracking-[0.3em] uppercase mb-4">Insights</p>
             <h1 className="font-heading text-3xl md:text-5xl font-bold text-foreground">
@@ -100,6 +109,7 @@ export default function BlogListing() {
         </div>
       </main>
       <Footer />
+      <ContactDock />
     </>
   );
 }

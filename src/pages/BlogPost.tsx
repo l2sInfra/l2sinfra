@@ -5,11 +5,14 @@ import type { BlogPost as BlogPostType } from "@/lib/database.types";
 import { Calendar, User, ArrowLeft, Tag } from "lucide-react";
 import { Navbar } from "@/components/landing/Navbar";
 import { Footer } from "@/components/landing/Footer";
+import { ContactDock } from "@/components/landing/ContactDock";
 import { applySEO } from "@/lib/seo";
 import { postMeta } from "@/lib/route-meta";
 import { useRecordState } from "@/lib/use-record-state";
 import { SectionError } from "@/components/SectionState";
 import { sanitizeHtml } from "@/lib/sanitize";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbSchema, postSchema } from "@/lib/structured-data";
 
 export default function BlogPost() {
   const { slug } = useParams<{ slug: string }>();
@@ -58,6 +61,14 @@ export default function BlogPost() {
             {/* Article */}
             <article className="max-w-3xl mx-auto px-4 md:px-6 -mt-20 relative z-10 pb-16">
               <div className="bg-card border border-border rounded-2xl p-8 md:p-12">
+                <JsonLd data={postSchema(post)} />
+                <JsonLd
+                  data={breadcrumbSchema([
+                    { name: "Home", path: "/" },
+                    { name: "Insights", path: "/insights" },
+                    { name: post.title },
+                  ])}
+                />
                 {/* Breadcrumb */}
                 <div className="flex items-center gap-2 text-sm text-muted-foreground mb-6">
                   <Link to="/" className="hover:text-gold-ink transition-colors">Home</Link>
@@ -134,6 +145,7 @@ export default function BlogPost() {
         ) : null}
       </main>
       <Footer />
+      <ContactDock />
     </>
   );
 }

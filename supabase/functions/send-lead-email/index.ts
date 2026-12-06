@@ -1,4 +1,6 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { whatsappReplyLink } from "./whatsapp.ts";
+import { FIELDS, validate } from "./validate.ts";
 
 /**
  * Notifies the office of a new website enquiry.
@@ -48,36 +50,7 @@ function esc(value: unknown): string {
     .replace(/'/g, "&#39;");
 }
 
-interface Field {
-  key: string;
-  label: string;
-  required: boolean;
-  max: number;
-}
 
-const FIELDS: Field[] = [
-  { key: "full_name", label: "Name", required: true, max: 100 },
-  { key: "email", label: "Email", required: true, max: 255 },
-  { key: "phone", label: "Phone", required: true, max: 20 },
-  { key: "property_interest", label: "Property Interest", required: true, max: 100 },
-  { key: "budget_range", label: "Budget", required: true, max: 50 },
-  { key: "preferred_location", label: "Preferred Location", required: false, max: 100 },
-  { key: "message", label: "Message", required: false, max: 1000 },
-];
-
-function validate(body: Record<string, unknown>): { ok: true; values: Record<string, string> } | { ok: false } {
-  const values: Record<string, string> = {};
-  for (const f of FIELDS) {
-    const raw = body[f.key];
-    if (raw !== undefined && typeof raw !== "string") return { ok: false };
-    const value = (raw as string | undefined)?.trim() ?? "";
-    if (f.required && value.length === 0) return { ok: false };
-    if (value.length > f.max) return { ok: false };
-    values[f.key] = value;
-  }
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(values.email)) return { ok: false };
-  return { ok: true, values };
-}
 
 // Per-instance sliding window. Bounds abuse; does not eliminate it.
 const RATE_LIMIT = { max: 5, windowMs: 10 * 60 * 1000 };
@@ -147,6 +120,15 @@ serve(async (req) => {
         `<td style="padding:8px;border:1px solid #ddd">${esc(v[f.key] || "Not specified")}</td></tr>`,
     ).join("");
 
+    // One tap from the notification into a WhatsApp chat with the lead. Null
+    // when the number cannot be read confidently — the Phone row above always
+    // shows it exactly as typed, so a missing button is legible rather than a
+    // link to a stranger.
+    const waLink = whatsappReplyLink(v.phone, v.full_name);
+    const waButton = waLink
+      ? `<a href="${esc(waLink)}" style="background:#25D366;color:white;padding:10px 20px;text-decoration:none;border-radius:6px;margin-right:8px">Reply on WhatsApp</a>`
+      : "";
+
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: {
@@ -156,14 +138,16 @@ serve(async (req) => {
       body: JSON.stringify({
         from: `L2S Infra Website <${OFFICE_INBOX}>`,
         to: [OFFICE_INBOX],
-        reply_to: v.email,
+        // Only when it is an address. Resend rejects the whole send on a
+        // malformed reply_to, which would reintroduce the silent failure.
+        ...(v.email ? { reply_to: v.email } : {}),
         // Subject is not attacker-controlled: the name goes in the body only.
         subject: "New enquiry from the L2S Infra website",
         html: `
           <h2>New enquiry from the L2S Infra website</h2>
           <table style="border-collapse:collapse;width:100%">${rows}</table>
           <p style="margin-top:16px">
-            <a href="https://www.l2sinfra.com/admin" style="background:#8a6420;color:white;padding:10px 20px;text-decoration:none;border-radius:6px">Open the admin console</a>
+            ${waButton}<a href="https://www.l2sinfra.com/admin" style="background:#8a6420;color:white;padding:10px 20px;text-decoration:none;border-radius:6px">Open the admin console</a>
           </p>
           <p style="color:#647487;font-size:12px;margin-top:16px">
             Sent automatically from the website contact form. The enquiry is already saved in the CRM.

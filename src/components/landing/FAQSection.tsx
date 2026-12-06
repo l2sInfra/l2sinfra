@@ -1,4 +1,5 @@
 import { m } from "framer-motion";
+import { JsonLd } from "@/components/JsonLd";
 import {
   Accordion,
   AccordionContent,
@@ -49,10 +50,8 @@ const faqSchema = {
 export function FAQSection() {
   return (
     <section id="faq" className="section-padding bg-background">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
+      {/* Was the one JSON-LD block on the site that did not escape `<`. */}
+      <JsonLd data={faqSchema} />
       <div className="max-w-4xl mx-auto">
         <m.div
           initial={{ opacity: 0, y: 30 }}

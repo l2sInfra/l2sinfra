@@ -5,10 +5,13 @@ import type { Property, PropertyType } from "@/lib/database.types";
 import { MapPin, BedDouble, Maximize, ArrowLeft, Phone, MessageCircle, CheckCircle, Building2 } from "lucide-react";
 import { Navbar } from "@/components/landing/Navbar";
 import { Footer } from "@/components/landing/Footer";
+import { ContactDock } from "@/components/landing/ContactDock";
 import { HARERA_REG_NO, PHONE_DISPLAY, PHONE_E164, whatsappLink } from "@/lib/site-contact";
 import { applySEO } from "@/lib/seo";
 import { propertyMeta } from "@/lib/route-meta";
 import { useRecordState } from "@/lib/use-record-state";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbSchema, propertySchema } from "@/lib/structured-data";
 import { SectionError } from "@/components/SectionState";
 
 const typeLabel: Record<PropertyType, string> = {
@@ -77,6 +80,17 @@ export default function PropertyDetail() {
           </div>
         ) : property ? (
           <div className="max-w-6xl mx-auto px-4 md:px-6 pb-16">
+            {/* The listing, and the trail below, described for a crawler. The
+                breadcrumb schema mirrors the visible trail exactly — Google
+                requires the markup to match what the visitor can see. */}
+            <JsonLd data={propertySchema(property)} />
+            <JsonLd
+              data={breadcrumbSchema([
+                { name: "Home", path: "/" },
+                { name: "Properties", path: "/properties" },
+                { name: property.title },
+              ])}
+            />
             {/* Breadcrumb */}
             <div className="flex items-center gap-2 text-sm text-muted-foreground mb-6">
               <Link to="/" className="hover:text-gold-ink">Home</Link>
@@ -242,6 +256,7 @@ export default function PropertyDetail() {
         ) : null}
       </main>
       <Footer />
+      <ContactDock />
     </>
   );
 }
