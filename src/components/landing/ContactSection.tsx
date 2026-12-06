@@ -2,6 +2,7 @@ import { m } from "framer-motion";
 import { MapPin, Phone, Mail, Clock, MessageCircle } from "lucide-react";
 import { EnquiryForm } from "@/components/landing/EnquiryForm";
 import { useSiteContact, whatsappLink } from "@/lib/site-contact";
+import { officeMapUrl } from "@/lib/map-embed";
 
 export function ContactSection() {
   const contact = useSiteContact();
@@ -86,14 +87,14 @@ export function ContactSection() {
 
             <div className="rounded-xl overflow-hidden border border-border h-64">
               <iframe
-                src={"https://www.google.com/maps?q=M3M+Cornerwalk+Sector+74+Gurgaon&output=embed"}
+                src={officeMapUrl(contact.mapEmbed, contact.address)}
                 width="100%"
                 height="100%"
                 style={{ border: 0 }}
                 allowFullScreen
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                title="L2S Infra office location — R5-UGF-13, M3M Cornerwalk, Sector 74, Gurgaon"
+                title={`L2S Infra office location — ${contact.address}`}
               />
             </div>
           </m.div>

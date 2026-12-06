@@ -48,6 +48,15 @@ export const OFFICE_ADDRESS =
 
 export const BUSINESS_HOURS = "Mon – Sat: 10:00 AM – 7:00 PM";
 
+/**
+ * A Google Maps "Embed a map" URL for the office, set from the admin console.
+ *
+ * Empty by default, which makes the Contact section derive a map from
+ * OFFICE_ADDRESS instead. Paste the embed URL in Settings to pin the exact
+ * unit rather than letting Google geocode the address — see `officeMapUrl`.
+ */
+export const OFFICE_MAP_EMBED = "";
+
 /** Build a wa.me link, optionally with a prefilled message. */
 export function whatsappLink(message?: string, number: string = WHATSAPP_NUMBER): string {
   const base = `https://wa.me/${number}`;
@@ -70,6 +79,8 @@ export interface SiteContact {
   email: string;
   address: string;
   hours: string;
+  /** Validated at the point of use, not here. May be anything, or empty. */
+  mapEmbed: string;
 }
 
 const DEFAULTS: SiteContact = {
@@ -79,6 +90,7 @@ const DEFAULTS: SiteContact = {
   email: CONTACT_EMAIL,
   address: OFFICE_ADDRESS,
   hours: BUSINESS_HOURS,
+  mapEmbed: OFFICE_MAP_EMBED,
 };
 
 /** One in-flight request shared by every consumer, cached for the session. */
@@ -104,6 +116,7 @@ function loadSiteContact(): Promise<SiteContact> {
         email: map.contact_email?.trim() || DEFAULTS.email,
         address: map.office_address?.trim() || DEFAULTS.address,
         hours: map.business_hours?.trim() || DEFAULTS.hours,
+        mapEmbed: map.office_map_embed?.trim() || DEFAULTS.mapEmbed,
       };
     })
     .catch(() => DEFAULTS);

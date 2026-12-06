@@ -818,6 +818,10 @@ function SettingsPanel() {
           { key: "contact_email", label: "Contact Email", placeholder: "connect@l2sinfra.com" },
           { key: "office_address", label: "Office Address (must match the Google Business Profile exactly)", placeholder: "R5-UGF-13, M3M Cornerwalk, Sector 74, Gurgaon, Haryana 122004, India" },
           { key: "business_hours", label: "Business Hours", placeholder: "Mon – Sat: 10:00 AM – 7:00 PM" },
+          // Google Maps -> Share -> "Embed a map" -> Copy HTML. Paste the
+          // whole tag or just the src; anything that is not a Google Maps
+          // embed URL is ignored and the map falls back to the address.
+          { key: "office_map_embed", label: "Office Map (Google Maps → Share → Embed a map → Copy HTML). Blank maps the address above.", placeholder: "https://www.google.com/maps/embed?pb=..." },
           { key: "ticker_text", label: "Trust Ticker Text", placeholder: "Gurgaon & Delhi · Advising since 2010..." },
         ].map(({ key, label, placeholder }) => (
           <div key={key}>
