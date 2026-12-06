@@ -199,10 +199,14 @@ export function EnquiryForm({ mode: initialMode, allowModeSwitch = false }: Enqu
       .invoke("send-lead-email", {
         body: {
           full_name: form.full_name,
-          email: form.email.trim() || "Not provided",
+          // "" rather than a stand-in string: the notifier decides how an
+          // absent value reads ("Not specified"), and it validates the email
+          // format when one is given — so "Not provided" failed that check
+          // and silently cancelled the whole notification.
+          email: form.email.trim(),
           phone: form.phone,
           property_interest: buying ? interest : `SELLER — ${form.corridor}`,
-          budget_range: buying ? form.budget_range || "Not stated" : "n/a (seller)",
+          budget_range: buying ? form.budget_range : "n/a (seller)",
           preferred_location: buying ? form.preferred_location : form.corridor,
           message: buying ? form.message : sellerDetail,
           company,
