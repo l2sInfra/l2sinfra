@@ -5,6 +5,7 @@ import type { BlogPost as BlogPostType } from "@/lib/database.types";
 import { Calendar, User, ArrowLeft, Tag } from "lucide-react";
 import { Navbar } from "@/components/landing/Navbar";
 import { Footer } from "@/components/landing/Footer";
+import { ContactDock } from "@/components/landing/ContactDock";
 import { applySEO } from "@/lib/seo";
 import { postMeta } from "@/lib/route-meta";
 import { useRecordState } from "@/lib/use-record-state";
@@ -144,6 +145,7 @@ export default function BlogPost() {
         ) : null}
       </main>
       <Footer />
+      <ContactDock />
     </>
   );
 }

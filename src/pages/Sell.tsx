@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { m } from "framer-motion";
 import { Navbar } from "@/components/landing/Navbar";
 import { Footer } from "@/components/landing/Footer";
-import { WhatsAppButton } from "@/components/landing/WhatsAppButton";
+import { ContactDock } from "@/components/landing/ContactDock";
 import { EnquiryForm } from "@/components/landing/EnquiryForm";
 import { applySEO } from "@/lib/seo";
 import { ROUTE_META } from "@/lib/route-meta";
@@ -197,7 +197,7 @@ export default function Sell() {
       </main>
 
       <Footer />
-      <WhatsAppButton />
+      <ContactDock />
     </>
   );
 }

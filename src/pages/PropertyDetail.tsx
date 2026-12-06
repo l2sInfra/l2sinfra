@@ -5,6 +5,7 @@ import type { Property, PropertyType } from "@/lib/database.types";
 import { MapPin, BedDouble, Maximize, ArrowLeft, Phone, MessageCircle, CheckCircle, Building2 } from "lucide-react";
 import { Navbar } from "@/components/landing/Navbar";
 import { Footer } from "@/components/landing/Footer";
+import { ContactDock } from "@/components/landing/ContactDock";
 import { HARERA_REG_NO, PHONE_DISPLAY, PHONE_E164, whatsappLink } from "@/lib/site-contact";
 import { applySEO } from "@/lib/seo";
 import { propertyMeta } from "@/lib/route-meta";
@@ -255,6 +256,7 @@ export default function PropertyDetail() {
         ) : null}
       </main>
       <Footer />
+      <ContactDock />
     </>
   );
 }

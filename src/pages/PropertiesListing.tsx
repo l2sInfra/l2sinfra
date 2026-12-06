@@ -5,6 +5,7 @@ import type { Property, PropertyType } from "@/lib/database.types";
 import { MapPin, BedDouble, Maximize, ArrowRight, Search } from "lucide-react";
 import { Navbar } from "@/components/landing/Navbar";
 import { Footer } from "@/components/landing/Footer";
+import { ContactDock } from "@/components/landing/ContactDock";
 import { applySEO } from "@/lib/seo";
 import { useQueryState } from "@/lib/use-query-state";
 import { SectionError } from "@/components/SectionState";
@@ -190,6 +191,7 @@ export default function PropertiesListing() {
         </div>
       </main>
       <Footer />
+      <ContactDock />
     </>
   );
 }
