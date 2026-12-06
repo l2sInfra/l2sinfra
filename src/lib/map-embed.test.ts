@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { googleMapsEmbedUrl, addressMapUrl, officeMapUrl } from "./map-embed";
+import { OFFICE_ADDRESS, OFFICE_MAP_EMBED } from "./site-contact";
 
 /**
  * The map URL is admin-written and goes straight into an iframe src, which is
@@ -11,6 +12,24 @@ import { googleMapsEmbedUrl, addressMapUrl, officeMapUrl } from "./map-embed";
 
 const EMBED =
   "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3507.2!2d77.07!3d28.42";
+
+describe("the embed the site actually ships", () => {
+  it("is accepted by the validator", () => {
+    // A fixture passing proves nothing about the value in production. This
+    // asserts the committed embed itself survives the guard — otherwise the
+    // map silently falls back to geocoding the address.
+    expect(googleMapsEmbedUrl(OFFICE_MAP_EMBED)).toBe(OFFICE_MAP_EMBED);
+  });
+
+  it("is what the Contact section frames", () => {
+    expect(officeMapUrl(OFFICE_MAP_EMBED, OFFICE_ADDRESS)).toBe(OFFICE_MAP_EMBED);
+  });
+
+  it("points at M3M Corner Walk, not the old Sector 63 office", () => {
+    expect(decodeURIComponent(OFFICE_MAP_EMBED)).toContain("M3M Corner Walk");
+    expect(OFFICE_MAP_EMBED).not.toMatch(/Bani|Banni|Sector.63/i);
+  });
+});
 
 describe("googleMapsEmbedUrl accepts what actually frames", () => {
   it("takes the Share → Embed a map URL", () => {
